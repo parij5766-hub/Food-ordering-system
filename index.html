@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff3e0;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #e65100;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .food {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        button {
+            background: #ff7043;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e64a19;
+        }
+
+        #bill {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Food Ordering System</h1>
+        <p>Welcome! Choose your favourite food.</p>
+
+        <h2>Our Menu</h2>
+
+        <div class="food">
+            Pizza - ₹200
+            <button onclick="addItem('Pizza', 200)">Add</button>
+        </div>
+
+        <div class="food">
+            Burger - ₹100
+            <button onclick="addItem('Burger', 100)">Add</button>
+        </div>
+
+        <div class="food">
+            Pasta - ₹150
+            <button onclick="addItem('Pasta', 150)">Add</button>
+        </div>
+
+        <div class="food">
+            Sandwich - ₹80
+            <button onclick="addItem('Sandwich', 80)">Add</button>
+        </div>
+
+        <div class="food">
+            Cold Drink - ₹50
+            <button onclick="addItem('Cold Drink', 50)">Add</button>
+        </div>
+
+        <h2>Your Order</h2>
+
+        <div id="bill">
+            <p>No items added yet.</p>
+        </div>
+
+        <h3 id="total">Total: ₹0</h3>
+
+        <button onclick="placeOrder()">Place Order</button>
+
+    </div>
+
+    <script>
+        let cart = {};
+        let total = 0;
+
+        function addItem(name, price) {
+
+            if (cart[name]) {
+                cart[name].quantity++;
+            } else {
+                cart[name] = {
+                    price: price,
+                    quantity: 1
+                };
+            }
+
+            displayBill();
+        }
+
+        function displayBill() {
+
+            let bill = document.getElementById("bill");
+            bill.innerHTML = "";
+            total = 0;
+
+            for (let item in cart) {
+
+                let amount = cart[item].price *
+                             cart[item].quantity;
+
+                total += amount;
+
+                bill.innerHTML +=
+                    "<p>" + item + " x " +
+                    cart[item].quantity +
+                    " = ₹" + amount + "</p>";
+            }
+
+            document.getElementById("total").innerHTML =
+                "Total: ₹" + total;
+        }
+
+        function placeOrder() {
+
+            if (total === 0) {
+                alert("Please add items first!");
+            } else {
+                alert("Order placed successfully! Total: ₹" + total);
+
+                cart = {};
+                total = 0;
+                displayBill();
+                document.getElementById("bill").innerHTML =
+                    "<p>No items added yet.</p>";
+            }
+        }
+    </script>
+
+</body>
+</html>
